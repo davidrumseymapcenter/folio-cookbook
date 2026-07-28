@@ -64,6 +64,45 @@ FROM folio_inventory.instance__t as inst
 '[HRID]',
 '[HRID]')
 ```
+## Permanent storage location, call number, and barcode from HRID
+
+SELECT
+	inst.hrid,
+	hrt.call_number,
+	ll.location_name,
+	it.barcode 
+FROM folio_inventory.instance__t as inst
+	LEFT JOIN folio_inventory.holdings_record__t as hrt on hrt.instance_id = inst.id
+	LEFT JOIN folio_derived.locations_libraries AS ll ON hrt.permanent_location_id = ll.location_id
+	LEFT JOIN folio_inventory.item__t as it on it.holdings_record_id = hrt.id
+	WHERE inst.hrid in ('[HRID]',
+	'[HRID]',
+	'[HRID]')
+
+## 856 field (link field) from HRID
+
+WITH data_590 AS (
+SELECT * FROM folio_source_record.marc__t
+WHERE field = '856'
+)
+SELECT
+   h.call_number,
+   item.enumeration,
+   inst.title,
+   item.barcode,
+   pub.publication_place || ' : ' || pub.publisher || ', ' || pub.date_of_publication AS imprint,
+   ll.location_name,
+   inst.hrid,
+   marc."content"
+FROM folio_inventory.instance__t AS inst
+       LEFT JOIN folio_inventory.holdings_record__t AS h ON h.instance_id = inst.id
+       LEFT JOIN folio_derived.locations_libraries AS ll ON h.permanent_location_id = ll.location_id
+       LEFT JOIN folio_inventory.item__t AS item ON item.holdings_record_id = h.id
+       LEFT JOIN folio_derived.instance_publication AS pub ON pub.instance_id = inst.id
+       LEFT JOIN data_590 AS marc ON marc.instance_id = inst.id
+       WHERE inst.hrid in ('[HRID]',
+	   '[HRID]',
+	   '[HRID]')
 
 ## URIs from HRID
 

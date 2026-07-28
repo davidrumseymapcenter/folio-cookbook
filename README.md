@@ -66,6 +66,7 @@ FROM folio_inventory.instance__t as inst
 ```
 ## Permanent storage location, call number, and barcode from HRID
 
+```sql
 SELECT
 	inst.hrid,
 	hrt.call_number,
@@ -78,9 +79,11 @@ FROM folio_inventory.instance__t as inst
 	WHERE inst.hrid in ('[HRID]',
 	'[HRID]',
 	'[HRID]')
+```
 
 ## 856 field (link field) from HRID
 
+```sql
 WITH data_590 AS (
 SELECT * FROM folio_source_record.marc__t
 WHERE field = '856'
@@ -103,6 +106,7 @@ FROM folio_inventory.instance__t AS inst
        WHERE inst.hrid in ('[HRID]',
 	   '[HRID]',
 	   '[HRID]')
+```
 
 ## URIs from HRID
 

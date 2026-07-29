@@ -81,13 +81,12 @@ FROM folio_inventory.instance__t as inst
 	'[HRID]')
 ```
 
-## 856 field (link field) from HRID
+## Are these things in the SDR?
 
 ```sql
 WITH data_590 AS (
 SELECT * FROM folio_source_record.marc__t
-WHERE field = '856'
-)
+WHERE field = '856' and sf = 'u')
 SELECT
    h.call_number,
    item.enumeration,
@@ -104,8 +103,8 @@ FROM folio_inventory.instance__t AS inst
        LEFT JOIN folio_derived.instance_publication AS pub ON pub.instance_id = inst.id
        LEFT JOIN data_590 AS marc ON marc.instance_id = inst.id
        WHERE inst.hrid in ('[HRID]',
-	   '[HRID]',
-	   '[HRID]')
+'[HRID]',
+'[HRID]')
 ```
 
 ## URIs from HRID

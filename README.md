@@ -125,4 +125,19 @@ select inst.hrid, inst.id
 from folio_inventory.instance__t as inst
 where inst.hrid in ('[HRID]','[HRID]')
 ```
+## PLN lookup
 
+```sql
+WITH rumsey AS (
+    SELECT hrt.id, hrt.instance_id, hrt.permanent_location_id
+    FROM folio_inventory.holdings_record__t AS hrt
+    INNER JOIN folio_derived.locations_libraries AS ll
+        ON ll.location_id = hrt.permanent_location_id
+    WHERE ll.location_code = 'RUM-W7-CASE-MD'
+)
+SELECT rumsey.instance_id, t.instance_note
+FROM rumsey
+INNER JOIN folio_derived.instance_notes AS t
+    ON t.instance_id = rumsey.instance_id
+WHERE t.instance_note LIKE ANY (ARRAY['%16823.000%', [%PLN%'])
+```
